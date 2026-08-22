@@ -31,7 +31,7 @@ func writeAllowDirs() []string {
 		}
 		if home, err := os.UserHomeDir(); err == nil {
 			raw = append(raw, filepath.Join(home, ".local", "share", "cliamp"))
-			raw = append(raw, filepath.Join(home, "Music", "cliamp"))
+			raw = append(raw, filepath.Join(home, "Music", "lofi-cli"))
 		}
 		for _, d := range raw {
 			abs, err := filepath.Abs(d)

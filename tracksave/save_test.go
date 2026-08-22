@@ -27,7 +27,7 @@ func TestSaveCopiesTemporaryDownload(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := filepath.Join(home, "Music", "cliamp", "Artist - Song.flac")
+	want := filepath.Join(home, "Music", "lofi-cli", "Artist - Song.flac")
 	if destination != want {
 		t.Fatalf("destination = %q, want %q", destination, want)
 	}

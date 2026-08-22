@@ -1,5 +1,12 @@
 cliamp
+lofi-cli
+.claude/
 mp3/
+music/
+*.mp3
+*.flac
+*.wav
+*.m4a
 navdata/
 plans/
 test.md

@@ -777,6 +777,10 @@ func (m *Model) handleKey(msg tea.KeyPressMsg) tea.Cmd {
 		return m.switchToProvider("local")
 	case "R":
 		return m.switchToProvider("radio")
+	case "}":
+		return m.cycleStation(1)
+	case "{":
+		return m.cycleStation(-1)
 	case "P":
 		return m.switchToProvider("plex")
 	case "Y":
@@ -912,7 +916,7 @@ func (m *Model) saveTrack() tea.Cmd {
 		return nil
 	}
 
-	saveDir := filepath.Join(home, "Music", "cliamp")
+	saveDir := filepath.Join(home, "Music", "lofi-cli")
 	if err := os.MkdirAll(saveDir, 0o755); err != nil {
 		m.status.Errorf(statusTTLShort, "Save failed: %s", err)
 		return nil

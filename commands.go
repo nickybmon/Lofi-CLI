@@ -21,7 +21,6 @@ import (
 	"github.com/bjarneo/cliamp/pluginmgr"
 	"github.com/bjarneo/cliamp/theme"
 	"github.com/bjarneo/cliamp/ui"
-	"github.com/bjarneo/cliamp/upgrade"
 )
 
 func buildApp() *cli.Command {
@@ -51,7 +50,7 @@ func buildApp() *cli.Command {
 	}
 
 	return &cli.Command{
-		Name:                  "cliamp",
+		Name:                  "lofi-cli",
 		Usage:                 "retro terminal music player",
 		Version:               version,
 		EnableShellCompletion: true,
@@ -67,7 +66,6 @@ func buildApp() *cli.Command {
 			return run(ov, c.Args().Slice(), c.Bool("daemon"))
 		},
 		Commands: []*cli.Command{
-			upgradeCommand(),
 			pluginsCommand(),
 			playlistCommand(),
 			historyCommand(),
@@ -220,16 +218,6 @@ func overridesFromFlags(c *cli.Command) (config.Overrides, error) {
 		ov.ExpandPlaylist = &v
 	}
 	return ov, nil
-}
-
-func upgradeCommand() *cli.Command {
-	return &cli.Command{
-		Name:  "upgrade",
-		Usage: "upgrade cliamp to the latest release",
-		Action: func(ctx context.Context, c *cli.Command) error {
-			return upgrade.Run(version)
-		},
-	}
 }
 
 func pluginsCommand() *cli.Command {

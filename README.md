@@ -1,107 +1,46 @@
-[![Docs on contextowl.co](https://contextowl.co/uploads/_brand/badge-docs.svg)](https://contextowl.co)
+# Lofi-CLI
 
-A retro terminal music player inspired by Winamp. Play local files, streams, podcasts, YouTube, YouTube Music, SoundCloud, Bilibili, Spotify, NetEase Cloud Music, Xiaoyuzhou (小宇宙), Navidrome, Plex, Jellyfin, and Audiobookshelf with a spectrum visualizer, parametric EQ, and playlist management.
-
-**[cliamp.stream](https://cliamp.stream)** · **[docs](https://whiterose.org.contextowl.co/docs/cliamp)**
+A personal fork of [cliamp](https://github.com/bjarneo/cliamp) — a retro terminal music player inspired by Winamp — reconfigured to boot straight into curated local "mood station" playlists instead of internet radio. Everything cliamp does is still here: local files, streams, podcasts, YouTube, YouTube Music, SoundCloud, Bilibili, Spotify, NetEase Cloud Music, Xiaoyuzhou (小宇宙), Navidrome, Plex, Jellyfin, and Audiobookshelf, with a spectrum visualizer, parametric EQ, and playlist management. It's just not the default anymore.
 
 Built with [Bubbletea](https://github.com/charmbracelet/bubbletea), [Lip Gloss](https://github.com/charmbracelet/lipgloss), [Beep](https://github.com/gopxl/beep), and [go-librespot](https://github.com/devgianlu/go-librespot).
 
-
-https://github.com/user-attachments/assets/fbc33d20-e3ac-4a62-a991-8a2f0243c8ea
-
-<div align="center">
-  <a href="https://contextowl.co"><img src="https://contextowl.co/uploads/_brand/sponsor-dark.svg" alt="Proudly sponsored by contextowl.co" width="400"></a>
-</div>
-
 ## Install
 
-```sh
-curl -fsSL https://raw.githubusercontent.com/bjarneo/cliamp/HEAD/install.sh | sh
-```
+This fork isn't published anywhere (no Homebrew/AUR/Nix/Go-module package) — build it from source:
 
-**Homebrew**
+**Prerequisites:**
 
-```sh
-brew install bjarneo/cliamp/cliamp
-```
+- [Go](https://go.dev/dl/) 1.26 or later
+- ALSA development headers (Linux only — required by the audio backend)
+- **macOS:** `brew install flac libvorbis libogg mpg123 pkg-config`
+- **Linux (Debian/Ubuntu):** `sudo apt install libasound2-dev libflac-dev libvorbis-dev libogg-dev libmpg123-dev`
+- **Linux (Fedora):** `sudo dnf install alsa-lib-devel flac-devel libvorbis-devel libogg-devel mpg123-devel`
+- **Linux (Arch):** `sudo pacman -S alsa-lib flac libvorbis libogg mpg123`
 
-The formula pulls in all required runtime libraries automatically.
-
-**Arch Linux (AUR)**
-
-```sh
-yay -S cliamp
-```
-
-**Nix**
+**Clone and build:**
 
 ```sh
-nix run github:bjarneo/cliamp
+git clone https://github.com/nickybmon/Lofi-CLI.git
+cd Lofi-CLI
+make && make install
 ```
 
-For a declarative NixOS configuration, add `github:bjarneo/cliamp` as a flake
-input and install its default package:
+`make install` puts the `lofi-cli` binary in `~/.local/bin/` — make sure that's on your `PATH` so you can launch it from anywhere. Without Make: `go build -o lofi-cli .`
 
-```nix
-inputs.cliamp.url = "github:bjarneo/cliamp";
-
-environment.systemPackages = [
-  inputs.cliamp.packages.${pkgs.stdenv.hostPlatform.system}.default
-];
-```
-
-**Go**
-
-```sh
-go install github.com/bjarneo/cliamp@latest
-```
-
-Linux builds need ALSA development headers installed first. See [Building from source](#building-from-source).
-
-**Pre-built binaries**
-
-Download from [GitHub Releases](https://github.com/bjarneo/cliamp/releases/latest).
-
-> **macOS:** the pre-built binaries dynamically link against FLAC, Vorbis, Ogg, and mpg123
-> from Homebrew. If you download directly from Releases (or use the `install.sh`
-> script) you must install them first, otherwise you will see errors like
-> `Library not loaded: /opt/homebrew/opt/libvorbis/lib/libvorbisenc.2.dylib`:
->
-> ```sh
-> brew install flac libvorbis libogg mpg123
-> ```
->
-> Installing via `brew install bjarneo/cliamp/cliamp` does this for you.
->
-> **Linux:** the pre-built binaries statically link FLAC, Vorbis, Ogg, and mpg123, so no
-> extra codec packages are required. You may still need an ALSA bridge for your
-> sound server — see [Troubleshooting](#troubleshooting).
->
-> **Windows:** download and extract `cliamp-windows-amd64.zip` from Releases. It
-> includes the codec DLLs required by Spotify. If `HOME` is not set, cliamp stores
-> its config under `%APPDATA%\cliamp`.
-
-**Optional runtime dependencies** (all platforms, all install methods):
+**Optional runtime dependencies:**
 
 - [ffmpeg](https://ffmpeg.org/) — for AAC, ALAC, Opus, and WMA playback
 - [yt-dlp](https://github.com/yt-dlp/yt-dlp) — for YouTube, YouTube Music, SoundCloud, Bandcamp, Bilibili, and NetEase Cloud Music
 
 On macOS: `brew install ffmpeg yt-dlp`. On Linux, use your distribution's package manager.
 
-On Windows, install `ffmpeg` and `yt-dlp` with your preferred package manager and keep both on `PATH`.
-
-**Build from source**
-
-```sh
-git clone https://github.com/bjarneo/cliamp.git && cd cliamp && go build -o cliamp .
-```
-
 ## Quick Start
 
 ```sh
-cliamp ~/Music                     # play a directory
-cliamp *.mp3 *.flac               # play files
-cliamp https://example.com/stream  # play a URL
+lofi-cli                           # boot into your default mood station
+lofi-cli ~/Music                   # play a directory
+lofi-cli *.mp3 *.flac              # play files
+lofi-cli https://example.com/stream  # play a URL
 ```
 
 Press `Ctrl+K` to see all keybindings.
@@ -109,93 +48,48 @@ Press `Ctrl+K` to see all keybindings.
 **Configure remote providers** (Navidrome, Plex, Jellyfin, Audiobookshelf, Spotify, YouTube Music, NetEase Cloud Music) with the interactive wizard:
 
 ```sh
-cliamp setup
+lofi-cli setup
 ```
 
-It walks you through each provider, validates the connection, and writes the right block to your config file (`~/.config/cliamp/config.toml`, or `%APPDATA%\cliamp\config.toml` on Windows when `HOME` is unset). See [docs/cli.md](docs/cli.md#setup-wizard) for details.
+It walks you through each provider, validates the connection, and writes the right block to your config file (`~/.config/cliamp/config.toml` — the config directory name is unchanged from upstream cliamp). See [docs/cli.md](docs/cli.md#setup-wizard) for details.
+
+## Mood Stations
+
+The default experience here is different from upstream cliamp: instead of opening to internet radio, this fork boots straight into a local playlist folder ("station") that loops and shuffles automatically.
+
+**How it's set up:**
+
+- Each station is a folder of audio files under `~/Music/lofi-stations/<station-name>/`.
+- Each station has a matching playlist file at `~/.config/cliamp/playlists/NN-<station-name>.toml` (the numeric prefix controls cycling order):
+  ```toml
+  [[dir]]
+  path = "~/Music/lofi-stations/<station-name>"
+  recursive = false
+  ```
+- `~/.config/cliamp/config.toml` sets `provider = "local"`, `playlist = "01-<first-station>"`, `repeat = "all"`, `shuffle = true`, and `auto_play = true` so the app starts playing immediately with no keypress.
+
+**While running:**
+
+- `{` / `}` — jump to the previous/next station, from anywhere in the app.
+- `L` — browse all local playlists (stations) directly.
+
+To add a new station, create the folder and playlist file following the pattern above — no code changes needed.
 
 ## Radio
 
 Press `R` in the player to browse and search 30,000+ online radio stations from the [Radio Browser](https://www.radio-browser.info/) directory.
 
-Add your own stations to `~/.config/cliamp/radios.toml` (or `%APPDATA%\cliamp\radios.toml` on Windows when `HOME` is unset). See [docs/configuration.md](docs/configuration.md#custom-radio-stations).
-
-Want to host your own radio? Check out [cliamp-server](https://github.com/bjarneo/cliamp-server).
-
-## Building from source
-
-**Prerequisites:**
-
-- [Go](https://go.dev/dl/) 1.25.5 or later
-- ALSA development headers (Linux only — required by the audio backend)
-
-**Linux (Debian/Ubuntu):**
-
-```sh
-sudo apt install libasound2-dev libflac-dev libvorbis-dev libogg-dev libmpg123-dev
-```
-
-**Linux (Fedora):**
-
-```sh
-sudo dnf install alsa-lib-devel flac-devel libvorbis-devel libogg-devel mpg123-devel
-```
-
-**Linux (Arch):**
-
-```sh
-sudo pacman -S alsa-lib flac libvorbis libogg mpg123
-```
-
-**macOS:** `brew install flac libvorbis libogg mpg123 pkg-config`
-
-**Windows:** No extra SDKs required for the core player — it uses pure-Go audio decoding. `ffmpeg.exe` and `yt-dlp.exe` remain optional runtime dependencies for the same formats/providers as on other platforms.
-
-Spotify support uses `go-librespot`, which needs CGO and a MinGW toolchain:
-
-1. Install [MSYS2](https://www.msys2.org/).
-2. Open the **MSYS2 MinGW64** terminal (not the plain MSYS2 terminal) and install the toolchain and codec libraries:
-   ```sh
-   pacman -S mingw-w64-x86_64-gcc mingw-w64-x86_64-pkg-config \
-     mingw-w64-x86_64-libogg mingw-w64-x86_64-libvorbis \
-     mingw-w64-x86_64-flac mingw-w64-x86_64-mpg123
-   ```
-3. From that same MinGW64 terminal (so `gcc`/`pkg-config` are on `PATH`), build with CGO enabled:
-   ```sh
-   CGO_ENABLED=1 go build -o cliamp.exe .
-   ```
-   Some MSYS2 `libogg` builds ship a `libogg-0.dll` whose export table is missing `ogg_stream_iovecin`, even though it's present in the static `libogg.a`. If the link fails with `undefined reference to 'ogg_stream_iovecin'`, force static linking of just that library:
-   ```sh
-   CGO_LDFLAGS="-Wl,-Bstatic -logg -Wl,-Bdynamic" CGO_ENABLED=1 go build -o cliamp.exe .
-   ```
-4. `cliamp.exe` dynamically links codec and MinGW runtime DLLs. Either keep `C:\msys64\mingw64\bin` on `PATH` at runtime, or copy every `/mingw64/bin/*.dll` shown by `ldd cliamp.exe` next to `cliamp.exe`.
-
-**Clone and build:**
-
-```sh
-git clone https://github.com/bjarneo/cliamp.git
-cd cliamp
-make && make install
-```
-
-Or without Make: `go build -o cliamp .`
-
-`make install` places the binary in `~/.local/bin/`.
-
-**Optional runtime dependencies:**
-
-- [ffmpeg](https://ffmpeg.org/) — for AAC, ALAC, Opus, and WMA playback
-- [yt-dlp](https://github.com/yt-dlp/yt-dlp) — for YouTube, SoundCloud, Bandcamp, Bilibili, and NetEase Cloud Music
+Add your own stations to `~/.config/cliamp/radios.toml`. See [docs/configuration.md](docs/configuration.md#custom-radio-stations).
 
 ## Docs
 
-Full documentation is hosted at **[whiterose.org.contextowl.co/docs/cliamp](https://whiterose.org.contextowl.co/docs/cliamp)**.
+Full documentation lives in [`docs/`](docs/) in this repo — see [docs/keybindings.md](docs/keybindings.md), [docs/cli.md](docs/cli.md), and [docs/configuration.md](docs/configuration.md) to start. (Upstream cliamp's hosted docs at [cliamp.stream](https://cliamp.stream) describe the original project, not this fork's local-first defaults.)
 
 ## Troubleshooting
 
 **No audio output (silence with no errors)**
 
-On Linux systems using PipeWire or PulseAudio, cliamp's ALSA backend needs a bridge package to route audio through your sound server:
+On Linux systems using PipeWire or PulseAudio, the ALSA backend needs a bridge package to route audio through your sound server:
 
 - **PipeWire:** `pipewire-alsa`
 - **PulseAudio:** `pulseaudio-alsa`
@@ -213,9 +107,9 @@ sudo pacman -S pulseaudio-alsa
 sudo apt install pipewire-alsa
 ```
 
-## Author
+## Credits
 
-[x.com/iamdothash](https://x.com/iamdothash)
+This is a personal fork maintained by [nickybmon](https://github.com/nickybmon). All credit for the original player goes to [bjarneo](https://x.com/iamdothash) — see [bjarneo/cliamp](https://github.com/bjarneo/cliamp).
 
 ## Disclaimer
 

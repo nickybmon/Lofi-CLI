@@ -1,8 +1,8 @@
 package appmeta
 
 var (
-	clientName = "cliamp"
-	deviceName = "cliamp"
+	clientName = "lofi-cli"
+	deviceName = "lofi-cli"
 	version    = "dev"
 )
 

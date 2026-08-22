@@ -547,6 +547,8 @@ func Load() (Config, error) {
 				cfg.Theme = parseString(val)
 			case "provider":
 				cfg.Provider = strings.ToLower(parseString(val))
+			case "playlist":
+				cfg.Playlist = parseString(val)
 			case "visualizer":
 				cfg.Visualizer = parseString(val)
 			case "sample_rate":

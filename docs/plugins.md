@@ -356,7 +356,7 @@ cliamp.fs.mkdir(path)             -- create directory (recursive)
 cliamp.fs.listdir(path)           --> {names}, err
 ```
 
-Writes are restricted to the system temp directory (`/tmp/` on Unix), `~/.config/cliamp/`, `~/.local/share/cliamp/`, and `~/Music/cliamp/`. Reads are allowed from anywhere. On Windows, if `HOME` is unset, the config directory portion resolves to `%APPDATA%\cliamp`.
+Writes are restricted to the system temp directory (`/tmp/` on Unix), `~/.config/cliamp/`, `~/.local/share/cliamp/`, and `~/Music/lofi-cli/`. Reads are allowed from anywhere. On Windows, if `HOME` is unset, the config directory portion resolves to `%APPDATA%\cliamp`.
 
 ### cliamp.json
 
@@ -632,7 +632,7 @@ For security, plugins run with restricted access. The sandbox removes dangerous 
 - `/tmp/` (and the system temp directory)
 - `~/.config/cliamp/`
 - `~/.local/share/cliamp/`
-- `~/Music/cliamp/`
+- `~/Music/lofi-cli/`
 
 Attempts to write outside these directories will raise a Lua error. Directory traversal (`..`) is blocked.
 

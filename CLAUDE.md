@@ -1,21 +1,18 @@
-# CLAUDE.md — cliamp
+# CLAUDE.md — lofi-cli
 
-> A retro terminal music player (Go + Bubbletea). This file tells AI agents where things live, what conventions the codebase uses, and which skills to lean on.
+> A personal fork of [cliamp](https://github.com/bjarneo/cliamp) (Go + Bubbletea retro terminal music player), reconfigured to boot straight into curated local "mood station" playlists. This file tells AI agents where things live, what conventions the codebase uses, and which skills to lean on.
 
-## Extended context
-
-**More narrative detail, design notes, and roadmap context for cliamp lives in `~/Documents/bjarne/projects/cliamp/`.** Read files in that directory when you need background that isn't captured in code or in `docs/`. Treat it as the project's long-form knowledge base (goals, decisions, TODOs). If a question feels strategic rather than tactical, check there first.
-
----
-
-## What cliamp is
+## What this is
 
 A TUI music player inspired by Winamp. Plays local files, HTTP streams, podcasts, and content from many providers: YouTube / YouTube Music, SoundCloud, Bilibili, Spotify, Xiaoyuzhou, Navidrome, Plex, Jellyfin, and a curated radio directory. Ships with a spectrum visualizer, 10-band parametric EQ, Lua plugin system, IPC remote control, and MPRIS/MediaRemote integration.
 
-- Site: https://cliamp.stream
-- Install: `curl -fsSL https://raw.githubusercontent.com/bjarneo/cliamp/HEAD/install.sh | sh`
+This fork defaults to a local-first workflow: it boots into a looping/shuffled local playlist ("station") instead of internet radio, with `{`/`}` bound to jump between stations. See `docs/keybindings.md` and the "Mood Stations" section of `README.md`. Everything upstream cliamp does (streaming providers, plugins, etc.) is still present, just not the default.
+
+- Upstream project: https://github.com/bjarneo/cliamp — https://cliamp.stream
+- This repo: https://github.com/nickybmon/Lofi-CLI
+- Install (this fork): `git clone` + `make install` — no published package (Homebrew/AUR/Nix) exists for it. See "Build, test, and local workflow" below.
 - Entry point: `main.go` → `run(...)` wires providers, player, playlist, Lua plugin manager, IPC server, and the Bubbletea program.
-- CLI built with `urfave/cli/v3` in `commands.go`.
+- CLI built with `urfave/cli/v3` in `commands.go`; the binary/command name is `lofi-cli`.
 
 ---
 
@@ -36,15 +33,13 @@ Top-level layout (each subdirectory below is a Go package):
 | `ui/model/` | The Bubbletea `Model`: state, update, keymap, overlays, file browser, search, EQ, seek, notifications, providers. This is the biggest directory — always start here for UI behavior |
 | `luaplugin/` | Gopher-Lua VM wrapper + sandbox + plugin APIs (`api_player.go`, `api_fs.go`, `api_http.go`, `api_message.go`, `api_crypto.go`, …). Plugin visualizers live here too |
 | `plugins/` | First-party bundled Lua plugins (`now-playing.lua`, `auto-eq.lua`, …) |
-| `pluginmgr/` | `cliamp plugins install/remove/list` CLI: resolves GitHub/GitLab/Codeberg sources and a direct URL |
-| `ipc/` | Unix-socket IPC: `server.go` listens; `client.go` + `protocol.go` drive subcommands like `cliamp pause` from outside the TUI |
+| `pluginmgr/` | `lofi-cli plugins install/remove/list` CLI: resolves GitHub/GitLab/Codeberg sources and a direct URL |
+| `ipc/` | Unix-socket IPC: `server.go` listens; `client.go` + `protocol.go` drive subcommands like `lofi-cli pause` from outside the TUI |
 | `mediactl/` | MPRIS (Linux, dbus) + NowPlaying (macOS) integration. `service_linux.go`, `service_darwin.go`, `service_stub.go` for other OSes |
 | `lyrics/` | LRC parsing / fetching |
 | `theme/` | Theme loading, default theme, `themes/` subfolder |
 | `internal/` | Shared helpers not meant for import by plugins: `appdir`, `appmeta` (version), `browser`, `control`, `fileutil`, `httpclient`, `playback` (message types like `NextMsg`, `PrevMsg`), `resume`, `sshurl`, `tomlutil` |
 | `cmd/` | Subcommand implementations that the CLI wires up (e.g. playlist subcommands) |
-| `upgrade/` | Self-update logic for `cliamp upgrade` |
-| `site/` | Static website for cliamp.stream — **keep synced with `docs/` on user-facing changes** |
 | `docs/` | User-facing docs. Each feature has its own `.md`. Source of truth for keybindings, providers, plugin API |
 
 ### Runtime flow (read this before touching `main.go`)
@@ -66,17 +61,16 @@ All providers implement the interfaces in `provider/interfaces.go` (Browse, Trac
 
 ### Plugin surface
 
-Lua plugins run in isolated `gopher-lua` VMs. Crashes are sandboxed. Hooks fire on playback events; plugins can register custom visualizers. When you add or change a plugin API, update **all three** of:
+Lua plugins run in isolated `gopher-lua` VMs. Crashes are sandboxed. Hooks fire on playback events; plugins can register custom visualizers. When you add or change a plugin API, update **both** of:
 1. `luaplugin/api_*.go` (implementation + tests)
 2. `docs/plugins.md` (user-facing reference)
-3. `site/index.html` (the plugin API grid — see feedback memory)
 
 ---
 
 ## Build, test, and local workflow
 
 ```sh
-make build        # go build -trimpath with version ldflags → ./cliamp
+make build        # go build -trimpath with version ldflags → ./lofi-cli
 make test         # go test ./...
 make vet          # go vet ./...
 make lint         # vet + staticcheck (if installed)
@@ -102,7 +96,7 @@ Config lives at `~/.config/cliamp/config.toml` (example at `config.toml.example`
 - **Error handling:** wrap with `fmt.Errorf("context: %w", err)`. Surface user-facing messages from `main.go` / `run(...)` only.
 - **Build tags:** platform-specific audio and media-control files use `*_linux.go` / `*_darwin.go` / `*_stub.go` suffixes — follow the existing pattern, don't invent new conditional-compile styles.
 - **Bubbletea messages:** put shared message types in `internal/playback/` so UI code and non-UI callers (Lua, IPC) can both send them via `prog.Send(...)`.
-- **Keep `docs/` and `site/index.html` in sync** on any user-visible change (keybindings, plugin APIs, providers, config keys). This is recorded as user feedback — the automation depends on it.
+- **Keep `docs/` in sync** on any user-visible change (keybindings, plugin APIs, providers, config keys).
 - **Don't add emojis** to code or docs unless the user asks for them.
 - **Minimal diffs:** prefer editing in place over rewriting files. No speculative abstractions.
 
@@ -124,7 +118,7 @@ Golden path for a non-trivial change:
 3. Implement the narrowest change that works. Add/extend table-driven tests.
 4. Run `make check`.
 5. Invoke `/simplify` on the diff.
-6. If user-visible: update both `docs/` and `site/index.html`.
+6. If user-visible: update `docs/`.
 
 ---
 
@@ -150,5 +144,5 @@ Golden path for a non-trivial change:
 
 - Keep responses and commits terse; no trailing "here's what I did" summaries unless asked.
 - Bundled PRs for refactors in one area are preferred over many small ones (per feedback memory).
-- User-facing changes must update `docs/` *and* `site/index.html` in the same change.
+- User-facing changes must update `docs/` in the same change.
 - Avoid adding new top-level dependencies casually — the dependency list in `go.mod` is intentional.
