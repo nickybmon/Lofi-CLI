@@ -1,4 +1,4 @@
-# CLAUDE.md — lofi-cli
+# CLAUDE.md — lofi
 
 > A personal fork of [cliamp](https://github.com/bjarneo/cliamp) (Go + Bubbletea retro terminal music player), reconfigured to boot straight into curated local "mood station" playlists. This file tells AI agents where things live, what conventions the codebase uses, and which skills to lean on.
 
@@ -12,7 +12,7 @@ This fork defaults to a local-first workflow: it boots into a looping/shuffled l
 - This repo: https://github.com/nickybmon/Lofi-CLI
 - Install (this fork): `git clone` + `make install` — no published package (Homebrew/AUR/Nix) exists for it. See "Build, test, and local workflow" below.
 - Entry point: `main.go` → `run(...)` wires providers, player, playlist, Lua plugin manager, IPC server, and the Bubbletea program.
-- CLI built with `urfave/cli/v3` in `commands.go`; the binary/command name is `lofi-cli`.
+- CLI built with `urfave/cli/v3` in `commands.go`; the binary/command name is `lofi`.
 
 ---
 
@@ -33,8 +33,8 @@ Top-level layout (each subdirectory below is a Go package):
 | `ui/model/` | The Bubbletea `Model`: state, update, keymap, overlays, file browser, search, EQ, seek, notifications, providers. This is the biggest directory — always start here for UI behavior |
 | `luaplugin/` | Gopher-Lua VM wrapper + sandbox + plugin APIs (`api_player.go`, `api_fs.go`, `api_http.go`, `api_message.go`, `api_crypto.go`, …). Plugin visualizers live here too |
 | `plugins/` | First-party bundled Lua plugins (`now-playing.lua`, `auto-eq.lua`, …) |
-| `pluginmgr/` | `lofi-cli plugins install/remove/list` CLI: resolves GitHub/GitLab/Codeberg sources and a direct URL |
-| `ipc/` | Unix-socket IPC: `server.go` listens; `client.go` + `protocol.go` drive subcommands like `lofi-cli pause` from outside the TUI |
+| `pluginmgr/` | `lofi plugins install/remove/list` CLI: resolves GitHub/GitLab/Codeberg sources and a direct URL |
+| `ipc/` | Unix-socket IPC: `server.go` listens; `client.go` + `protocol.go` drive subcommands like `lofi pause` from outside the TUI |
 | `mediactl/` | MPRIS (Linux, dbus) + NowPlaying (macOS) integration. `service_linux.go`, `service_darwin.go`, `service_stub.go` for other OSes |
 | `lyrics/` | LRC parsing / fetching |
 | `theme/` | Theme loading, default theme, `themes/` subfolder |
@@ -70,7 +70,7 @@ Lua plugins run in isolated `gopher-lua` VMs. Crashes are sandboxed. Hooks fire 
 ## Build, test, and local workflow
 
 ```sh
-make build        # go build -trimpath with version ldflags → ./lofi-cli
+make build        # go build -trimpath with version ldflags → ./lofi
 make test         # go test ./...
 make vet          # go vet ./...
 make lint         # vet + staticcheck (if installed)

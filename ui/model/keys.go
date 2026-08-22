@@ -916,7 +916,7 @@ func (m *Model) saveTrack() tea.Cmd {
 		return nil
 	}
 
-	saveDir := filepath.Join(home, "Music", "lofi-cli")
+	saveDir := filepath.Join(home, "Music", "lofi")
 	if err := os.MkdirAll(saveDir, 0o755); err != nil {
 		m.status.Errorf(statusTTLShort, "Save failed: %s", err)
 		return nil

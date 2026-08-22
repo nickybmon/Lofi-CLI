@@ -8,7 +8,7 @@ import (
 )
 
 const (
-	baseTerminalTitle         = "lofi-cli"
+	baseTerminalTitle         = "lofi"
 	defaultTerminalTitleIntro = "It really whips the terminal's ass."
 	titleIntroViewportMin     = 18
 	titleIntroViewportDefault = 24

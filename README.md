@@ -25,7 +25,7 @@ cd Lofi-CLI
 make && make install
 ```
 
-`make install` puts the `lofi-cli` binary in `~/.local/bin/` — make sure that's on your `PATH` so you can launch it from anywhere. Without Make: `go build -o lofi-cli .`
+`make install` puts the `lofi` binary in `~/.local/bin/` — make sure that's on your `PATH` so you can launch it from anywhere. Without Make: `go build -o lofi .`
 
 **Optional runtime dependencies:**
 
@@ -37,10 +37,10 @@ On macOS: `brew install ffmpeg yt-dlp`. On Linux, use your distribution's packag
 ## Quick Start
 
 ```sh
-lofi-cli                           # boot into your default mood station
-lofi-cli ~/Music                   # play a directory
-lofi-cli *.mp3 *.flac              # play files
-lofi-cli https://example.com/stream  # play a URL
+lofi                           # boot into your default mood station
+lofi ~/Music                   # play a directory
+lofi *.mp3 *.flac              # play files
+lofi https://example.com/stream  # play a URL
 ```
 
 Press `Ctrl+K` to see all keybindings.
@@ -48,7 +48,7 @@ Press `Ctrl+K` to see all keybindings.
 **Configure remote providers** (Navidrome, Plex, Jellyfin, Audiobookshelf, Spotify, YouTube Music, NetEase Cloud Music) with the interactive wizard:
 
 ```sh
-lofi-cli setup
+lofi setup
 ```
 
 It walks you through each provider, validates the connection, and writes the right block to your config file (`~/.config/cliamp/config.toml` — the config directory name is unchanged from upstream cliamp). See [docs/cli.md](docs/cli.md#setup-wizard) for details.

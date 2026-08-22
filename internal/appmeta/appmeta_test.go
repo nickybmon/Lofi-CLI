@@ -3,11 +3,11 @@ package appmeta
 import "testing"
 
 func TestDefaults(t *testing.T) {
-	if got := ClientName(); got != "lofi-cli" {
-		t.Fatalf("ClientName() = %q, want %q", got, "lofi-cli")
+	if got := ClientName(); got != "lofi" {
+		t.Fatalf("ClientName() = %q, want %q", got, "lofi")
 	}
-	if got := DeviceName(); got != "lofi-cli" {
-		t.Fatalf("DeviceName() = %q, want %q", got, "lofi-cli")
+	if got := DeviceName(); got != "lofi" {
+		t.Fatalf("DeviceName() = %q, want %q", got, "lofi")
 	}
 }
 

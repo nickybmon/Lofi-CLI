@@ -59,7 +59,7 @@ const (
 	VisSakura                     // falling cherry blossom petals
 	VisFirework                   // exploding firework bursts
 	VisBubbles                    // rising hollow ring bubbles
-	VisLogo                       // CLIAMP pixel text
+	VisLogo                       // LOFI pixel text
 	VisTerrain                    // scrolling side-view mountain range
 	VisScope                      // Lissajous XY oscilloscope
 	VisHeartbeat                  // ECG pulse monitor trace

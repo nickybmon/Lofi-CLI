@@ -50,7 +50,7 @@ func buildApp() *cli.Command {
 	}
 
 	return &cli.Command{
-		Name:                  "lofi-cli",
+		Name:                  "lofi",
 		Usage:                 "retro terminal music player",
 		Version:               version,
 		EnableShellCompletion: true,
@@ -241,7 +241,7 @@ func pluginsCommand() *cli.Command {
 				},
 				Action: func(ctx context.Context, c *cli.Command) error {
 					if c.Args().Len() == 0 {
-						return fmt.Errorf("usage: cliamp plugins install <source>")
+						return fmt.Errorf("usage: lofi plugins install <source>")
 					}
 					return pluginmgr.Install(c.Args().First(), c.Bool("yes"))
 				},
@@ -255,7 +255,7 @@ func pluginsCommand() *cli.Command {
 				},
 				Action: func(ctx context.Context, c *cli.Command) error {
 					if c.Args().Len() == 0 {
-						return fmt.Errorf("usage: cliamp plugins trust <name>")
+						return fmt.Errorf("usage: lofi plugins trust <name>")
 					}
 					return pluginmgr.Trust(c.Args().First(), c.Bool("yes"))
 				},
@@ -266,7 +266,7 @@ func pluginsCommand() *cli.Command {
 				ArgsUsage: "<name>",
 				Action: func(ctx context.Context, c *cli.Command) error {
 					if c.Args().Len() == 0 {
-						return fmt.Errorf("usage: cliamp plugins remove <name>")
+						return fmt.Errorf("usage: lofi plugins remove <name>")
 					}
 					return pluginmgr.Remove(c.Args().First())
 				},
@@ -278,7 +278,7 @@ func pluginsCommand() *cli.Command {
 				Action: func(ctx context.Context, c *cli.Command) error {
 					args := c.Args().Slice()
 					if len(args) < 2 {
-						return fmt.Errorf("usage: cliamp plugins call <plugin> <command> [args...]")
+						return fmt.Errorf("usage: lofi plugins call <plugin> <command> [args...]")
 					}
 					resp, err := ipcSendLong(ipc.Request{
 						Cmd:  "plugin.call",
@@ -425,7 +425,7 @@ func playlistCommand() *cli.Command {
 				ArgsUsage: "\"Old\" \"New\"",
 				Action: func(ctx context.Context, c *cli.Command) error {
 					if c.Args().Len() != 2 {
-						return fmt.Errorf("usage: cliamp playlist rename \"Old\" \"New\"")
+						return fmt.Errorf("usage: lofi playlist rename \"Old\" \"New\"")
 					}
 					args := c.Args().Slice()
 					return cmd.PlaylistRename(args[0], args[1])
@@ -440,7 +440,7 @@ func playlistCommand() *cli.Command {
 				},
 				Action: func(ctx context.Context, c *cli.Command) error {
 					if c.Args().Len() == 0 {
-						return fmt.Errorf("usage: cliamp playlist add \"Name\" file1 [file2 ...] [--dir dir]")
+						return fmt.Errorf("usage: lofi playlist add \"Name\" file1 [file2 ...] [--dir dir]")
 					}
 					name := c.Args().First()
 					paths := c.Args().Slice()[1:]
@@ -453,7 +453,7 @@ func playlistCommand() *cli.Command {
 				ArgsUsage: "\"Name\"",
 				Action: func(ctx context.Context, c *cli.Command) error {
 					if c.Args().Len() == 0 {
-						return fmt.Errorf("usage: cliamp playlist dirs \"Name\"")
+						return fmt.Errorf("usage: lofi playlist dirs \"Name\"")
 					}
 					return cmd.PlaylistDirs(c.Args().First())
 				},
@@ -467,7 +467,7 @@ func playlistCommand() *cli.Command {
 				},
 				Action: func(ctx context.Context, c *cli.Command) error {
 					if c.Args().Len() == 0 {
-						return fmt.Errorf("usage: cliamp playlist show \"Name\" [--json]")
+						return fmt.Errorf("usage: lofi playlist show \"Name\" [--json]")
 					}
 					return cmd.PlaylistShow(c.Args().First(), c.Bool("json"))
 				},
@@ -481,7 +481,7 @@ func playlistCommand() *cli.Command {
 				},
 				Action: func(ctx context.Context, c *cli.Command) error {
 					if c.Args().Len() == 0 {
-						return fmt.Errorf("usage: cliamp playlist remove \"Name\" --index N")
+						return fmt.Errorf("usage: lofi playlist remove \"Name\" --index N")
 					}
 					return cmd.PlaylistRemove(c.Args().First(), int(c.Int("index")))
 				},
@@ -492,7 +492,7 @@ func playlistCommand() *cli.Command {
 				ArgsUsage: "\"Name\"",
 				Action: func(ctx context.Context, c *cli.Command) error {
 					if c.Args().Len() == 0 {
-						return fmt.Errorf("usage: cliamp playlist delete \"Name\"")
+						return fmt.Errorf("usage: lofi playlist delete \"Name\"")
 					}
 					return cmd.PlaylistDelete(c.Args().First())
 				},
@@ -503,7 +503,7 @@ func playlistCommand() *cli.Command {
 				ArgsUsage: "\"Name\"",
 				Action: func(ctx context.Context, c *cli.Command) error {
 					if c.Args().Len() == 0 {
-						return fmt.Errorf("usage: cliamp playlist dedupe \"Name\"")
+						return fmt.Errorf("usage: lofi playlist dedupe \"Name\"")
 					}
 					return cmd.PlaylistDedupe(c.Args().First())
 				},
@@ -517,7 +517,7 @@ func playlistCommand() *cli.Command {
 				},
 				Action: func(ctx context.Context, c *cli.Command) error {
 					if c.Args().Len() == 0 {
-						return fmt.Errorf("usage: cliamp playlist sort \"Name\" --by album")
+						return fmt.Errorf("usage: lofi playlist sort \"Name\" --by album")
 					}
 					return cmd.PlaylistSort(c.Args().First(), c.String("by"))
 				},
@@ -547,7 +547,7 @@ func playlistCommand() *cli.Command {
 				},
 				Action: func(ctx context.Context, c *cli.Command) error {
 					if c.Args().Len() == 0 {
-						return fmt.Errorf("usage: cliamp playlist export \"Name\" [--format m3u|pls] [-o file]")
+						return fmt.Errorf("usage: lofi playlist export \"Name\" [--format m3u|pls] [-o file]")
 					}
 					return cmd.PlaylistExport(c.Args().First(), c.String("format"), c.String("output"))
 				},
@@ -561,7 +561,7 @@ func playlistCommand() *cli.Command {
 				},
 				Action: func(ctx context.Context, c *cli.Command) error {
 					if c.Args().Len() == 0 {
-						return fmt.Errorf("usage: cliamp playlist import file.m3u [--name Name]")
+						return fmt.Errorf("usage: lofi playlist import file.m3u [--name Name]")
 					}
 					return cmd.PlaylistImport(c.Args().First(), c.String("name"))
 				},
@@ -575,7 +575,7 @@ func playlistCommand() *cli.Command {
 				},
 				Action: func(ctx context.Context, c *cli.Command) error {
 					if c.Args().Len() == 0 {
-						return fmt.Errorf("usage: cliamp playlist bookmark \"Name\" --index N")
+						return fmt.Errorf("usage: lofi playlist bookmark \"Name\" --index N")
 					}
 					return cmd.PlaylistBookmark(c.Args().First(), int(c.Int("index")))
 				},
@@ -596,7 +596,7 @@ func playlistCommand() *cli.Command {
 				},
 				Action: func(ctx context.Context, c *cli.Command) error {
 					if c.Args().Len() == 0 {
-						return fmt.Errorf("usage: cliamp playlist enrich \"Name\" --source metadata")
+						return fmt.Errorf("usage: lofi playlist enrich \"Name\" --source metadata")
 					}
 					return cmd.PlaylistEnrich(c.Args().First(), c.String("source"))
 				},
@@ -710,7 +710,7 @@ func volumeCommand() *cli.Command {
 		ArgsUsage: "<dB>",
 		Action: func(ctx context.Context, c *cli.Command) error {
 			if c.Args().Len() == 0 {
-				return fmt.Errorf("usage: cliamp volume <dB>")
+				return fmt.Errorf("usage: lofi volume <dB>")
 			}
 			db, err := strconv.ParseFloat(c.Args().First(), 64)
 			if err != nil {
@@ -729,7 +729,7 @@ func seekCommand() *cli.Command {
 		ArgsUsage: "<seconds>",
 		Action: func(ctx context.Context, c *cli.Command) error {
 			if c.Args().Len() == 0 {
-				return fmt.Errorf("usage: cliamp seek <seconds>")
+				return fmt.Errorf("usage: lofi seek <seconds>")
 			}
 			secs, err := strconv.ParseFloat(c.Args().First(), 64)
 			if err != nil {
@@ -748,7 +748,7 @@ func loadCommand() *cli.Command {
 		ArgsUsage: "\"Playlist Name\"",
 		Action: func(ctx context.Context, c *cli.Command) error {
 			if c.Args().Len() == 0 {
-				return fmt.Errorf("usage: cliamp load \"Playlist Name\"")
+				return fmt.Errorf("usage: lofi load \"Playlist Name\"")
 			}
 			_, err := ipcSend(ipc.Request{Cmd: "load", Playlist: c.Args().First()})
 			return err
@@ -763,7 +763,7 @@ func queueCommand() *cli.Command {
 		ArgsUsage: "</path/to/file.mp3>",
 		Action: func(ctx context.Context, c *cli.Command) error {
 			if c.Args().Len() == 0 {
-				return fmt.Errorf("usage: cliamp queue /path/to/file.mp3")
+				return fmt.Errorf("usage: lofi queue /path/to/file.mp3")
 			}
 			_, err := ipcSend(ipc.Request{Cmd: "queue", Path: c.Args().First()})
 			return err
@@ -778,7 +778,7 @@ func themeCommand() *cli.Command {
 		ArgsUsage: "<name|list>",
 		Action: func(ctx context.Context, c *cli.Command) error {
 			if c.Args().Len() == 0 {
-				return fmt.Errorf("usage: cliamp theme <name|list>")
+				return fmt.Errorf("usage: lofi theme <name|list>")
 			}
 			if strings.EqualFold(c.Args().First(), "list") {
 				themes := theme.LoadAll()
@@ -824,7 +824,7 @@ func visCommand() *cli.Command {
 		ArgsUsage: "<name|next|list>",
 		Action: func(ctx context.Context, c *cli.Command) error {
 			if c.Args().Len() == 0 {
-				return fmt.Errorf("usage: cliamp vis <name|next|list>")
+				return fmt.Errorf("usage: lofi vis <name|next|list>")
 			}
 			if strings.EqualFold(c.Args().First(), "list") {
 				var active string
@@ -928,7 +928,7 @@ func speedCommand() *cli.Command {
 		ArgsUsage: "<ratio>",
 		Action: func(ctx context.Context, c *cli.Command) error {
 			if c.Args().Len() == 0 {
-				return fmt.Errorf("usage: cliamp speed <ratio>  (e.g. 1.0, 1.5, 0.75)")
+				return fmt.Errorf("usage: lofi speed <ratio>  (e.g. 1.0, 1.5, 0.75)")
 			}
 			ratio, err := strconv.ParseFloat(c.Args().First(), 64)
 			if err != nil {
@@ -957,7 +957,7 @@ func eqCommand() *cli.Command {
 			if band >= 0 {
 				// Set a specific band.
 				if c.Args().Len() == 0 {
-					return fmt.Errorf("usage: cliamp eq --band N <dB>")
+					return fmt.Errorf("usage: lofi eq --band N <dB>")
 				}
 				db, err := strconv.ParseFloat(c.Args().First(), 64)
 				if err != nil {
@@ -972,7 +972,7 @@ func eqCommand() *cli.Command {
 			}
 			// Apply a preset by name.
 			if c.Args().Len() == 0 {
-				return fmt.Errorf("usage: cliamp eq <preset>  (e.g. Flat, Rock, Pop, Jazz)")
+				return fmt.Errorf("usage: lofi eq <preset>  (e.g. Flat, Rock, Pop, Jazz)")
 			}
 			resp, err := ipcSend(ipc.Request{Cmd: "eq", Name: c.Args().First()})
 			if err != nil {
@@ -991,7 +991,7 @@ func deviceCommand() *cli.Command {
 		ArgsUsage: "<name|list>",
 		Action: func(ctx context.Context, c *cli.Command) error {
 			if c.Args().Len() == 0 {
-				return fmt.Errorf("usage: cliamp device <name|list>")
+				return fmt.Errorf("usage: lofi device <name|list>")
 			}
 			if strings.EqualFold(c.Args().First(), "list") {
 				resp, err := ipcSend(ipc.Request{Cmd: "device", Name: "list"})

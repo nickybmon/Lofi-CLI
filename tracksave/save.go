@@ -12,13 +12,13 @@ import (
 	"github.com/bjarneo/cliamp/resolve"
 )
 
-// Save downloads or copies track into ~/Music/lofi-cli and returns its path.
+// Save downloads or copies track into ~/Music/lofi and returns its path.
 func Save(track playlist.Track) (string, error) {
 	home, err := os.UserHomeDir()
 	if err != nil {
 		return "", err
 	}
-	saveDir := filepath.Join(home, "Music", "lofi-cli")
+	saveDir := filepath.Join(home, "Music", "lofi")
 	if err := os.MkdirAll(saveDir, 0o755); err != nil {
 		return "", err
 	}
